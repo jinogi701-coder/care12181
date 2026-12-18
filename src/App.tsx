@@ -1,6 +1,8 @@
 // 화면 이동: 첫 화면(음성) → 시작 화면 → 단계 지도 → 각 단계 활동
 import { useEffect, useState, type ReactNode } from 'react'
+import { ScreenGuide } from './components/ScreenGuide'
 import { SoundControl } from './components/SoundControl'
+import type { GuideId } from './data/guides'
 import { STAGES, type StageId } from './data/stages'
 import { useProgress } from './progress'
 import { CardStage } from './screens/CardStage'
@@ -32,67 +34,80 @@ function Screens(): ReactNode {
     window.scrollTo(0, 0)
   }, [screen])
 
-  // 앱을 열면 음성과 타이핑이 나오는 첫 화면부터 보여 준다
-  if (screen.name === 'intro') {
-    return <IntroScreen onDone={() => setScreen({ name: 'start' })} />
-  }
-
-  if (screen.name === 'start') {
-    return (
-      <StartScreen
-        hasProgress={progress.completed.length > 0}
-        onStart={() => setScreen({ name: 'map' })}
-        onReset={reset}
-      />
-    )
-  }
-
-  if (screen.name === 'stage' && isUnlocked(screen.id)) {
-    const index = STAGES.findIndex((s) => s.id === screen.id)
-    const finish = () => {
-      complete(screen.id)
-      setScreen({ name: 'map' })
-    }
-
-    if (screen.id === 'cards') {
-      return (
-        <CardStage
-          number={index + 1}
-          alreadyDone={isCompleted('cards')}
-          onBack={() => setScreen({ name: 'map' })}
-          onComplete={finish}
-        />
-      )
-    }
-
-    if (screen.id === 'simulation') {
-      return (
-        <SimulationStage
-          number={index + 1}
-          alreadyDone={isCompleted('simulation')}
-          onBack={() => setScreen({ name: 'map' })}
-          onComplete={finish}
-        />
-      )
-    }
-
-    return (
-      <StagePlaceholder
-        stage={STAGES[index]}
-        number={index + 1}
-        onBack={() => setScreen({ name: 'map' })}
-        onComplete={finish}
-      />
-    )
-  }
+  // 화면마다 선생님 음성 안내 + 타이핑 말풍선 (오른쪽 아래). 화면이 바뀌면 새 안내로 바뀐다
+  const guideId: GuideId =
+    screen.name === 'stage' && isUnlocked(screen.id) ? screen.id : screen.name === 'start' ? 'start' : 'map'
 
   return (
-    <StageMap
-      isCompleted={isCompleted}
-      isUnlocked={isUnlocked}
-      current={current}
-      onOpen={(id) => setScreen({ name: 'stage', id })}
-      onHome={() => setScreen({ name: 'start' })}
-    />
+    <>
+      {renderScreen()}
+      {screen.name !== 'intro' && <ScreenGuide key={guideId} id={guideId} />}
+    </>
   )
+
+  function renderScreen(): ReactNode {
+    // 앱을 열면 음성과 타이핑이 나오는 첫 화면부터 보여 준다
+    if (screen.name === 'intro') {
+      return <IntroScreen onDone={() => setScreen({ name: 'start' })} />
+    }
+
+    if (screen.name === 'start') {
+      return (
+        <StartScreen
+          hasProgress={progress.completed.length > 0}
+          onStart={() => setScreen({ name: 'map' })}
+          onReset={reset}
+        />
+      )
+    }
+
+    if (screen.name === 'stage' && isUnlocked(screen.id)) {
+      const index = STAGES.findIndex((s) => s.id === screen.id)
+      const finish = () => {
+        complete(screen.id)
+        setScreen({ name: 'map' })
+      }
+
+      if (screen.id === 'cards') {
+        return (
+          <CardStage
+            number={index + 1}
+            alreadyDone={isCompleted('cards')}
+            onBack={() => setScreen({ name: 'map' })}
+            onComplete={finish}
+          />
+        )
+      }
+
+      if (screen.id === 'simulation') {
+        return (
+          <SimulationStage
+            number={index + 1}
+            alreadyDone={isCompleted('simulation')}
+            onBack={() => setScreen({ name: 'map' })}
+            onComplete={finish}
+          />
+        )
+      }
+
+      return (
+        <StagePlaceholder
+          stage={STAGES[index]}
+          number={index + 1}
+          onBack={() => setScreen({ name: 'map' })}
+          onComplete={finish}
+        />
+      )
+    }
+
+    return (
+      <StageMap
+        isCompleted={isCompleted}
+        isUnlocked={isUnlocked}
+        current={current}
+        onOpen={(id) => setScreen({ name: 'stage', id })}
+        onHome={() => setScreen({ name: 'start' })}
+      />
+    )
+  }
 }
