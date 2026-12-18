@@ -1,115 +1,14 @@
 <!DOCTYPE html>
 <!--
-  오픈그래프 그림(1200×630) 원본. 이 파일을 Edge로 찍어서 public/og-image.png를 만든다.
-  그림체: 파랑→주황 그라데이션, 가운데 빛나는 상징물(방패 로고), 둘레에 떠 있는 소품과 점선 빛줄기, 반짝이 (광택 3D 느낌)
+  오픈그래프 그림(1200×630) 원본. Edge로 찍어서 public/og-image.png를 만든다.
+  히어로 그림(3:2)을 잘리지 않게 가운데 두고, 남는 양옆은 같은 그림을 흐리게 늘려 채운다.
+  (이전 광택 3D 버전은 og-image-3d.html)
 -->
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body {
-    position: relative;
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    background: linear-gradient(100deg, #1f4fc4 0%, #3d6fe0 30%, #8f7fd0 55%, #ff9f3a 85%, #ffb347 100%);
-    color: #fff;
-  }
-  /* 가운데 빛 */
-  .burst {
-    position: absolute; left: 330px; top: 315px; width: 760px; height: 760px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(255,246,200,.95) 0%, rgba(255,224,138,.45) 22%, rgba(255,224,138,0) 55%);
-  }
-  .rays {
-    position: absolute; left: 330px; top: 315px; width: 620px; height: 620px;
-    transform: translate(-50%, -50%);
-    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.16) 0deg 4deg, rgba(255,255,255,0) 4deg 18deg);
-    -webkit-mask: radial-gradient(circle, #000 0%, #000 30%, transparent 70%);
-    mask: radial-gradient(circle, #000 0%, #000 30%, transparent 70%);
-  }
-  svg.trails { position: absolute; inset: 0; }
-  .logo {
-    position: absolute; left: 330px; top: 315px; width: 280px; height: 280px;
-    transform: translate(-50%, -50%);
-    filter: drop-shadow(0 18px 24px rgba(20,30,90,.45)) drop-shadow(0 0 30px rgba(255,240,180,.8));
-  }
-  .item {
-    position: absolute; font-size: 64px; line-height: 1;
-    transform: translate(-50%, -50%);
-    filter: drop-shadow(0 10px 10px rgba(20,30,90,.35)) drop-shadow(0 0 12px rgba(255,255,255,.55));
-  }
-  .spark { position: absolute; color: #fff8d6; text-shadow: 0 0 10px #fff3b0; transform: translate(-50%, -50%); }
-
-  .text { position: absolute; left: 600px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
-  .badge {
-    align-self: flex-start; border-radius: 999px; padding: 8px 22px; font-size: 26px; font-weight: 700;
-    background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.6);
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.4);
-  }
-  h1 {
-    margin: 18px 0 12px; font-size: 84px; font-weight: 900; letter-spacing: -2px; line-height: 1.05;
-    text-shadow: 0 5px 0 rgba(20,30,90,.35), 0 0 24px rgba(255,255,255,.35);
-  }
-  h1 span { color: #fff3b0; }
-  p { margin: 0 0 28px; font-size: 29px; font-weight: 700; white-space: nowrap; text-shadow: 0 3px 8px rgba(20,30,90,.4); }
-  .steps { display: flex; gap: 8px; }
-  .step {
-    border-radius: 18px; padding: 8px 11px; font-size: 22px; font-weight: 800; white-space: nowrap;
-    color: #2a2f6b;
-    background: linear-gradient(#ffffff, #e6eeff);
-    box-shadow: 0 5px 0 rgba(20,30,90,.35), inset 0 2px 0 #fff;
-  }
-</style>
-</head>
-<body>
-  <div class="burst"></div>
-  <div class="rays"></div>
-
-  <!-- 상징물에서 소품으로 이어지는 점선 빛줄기 -->
-  <svg class="trails" viewBox="0 0 1200 630">
-    <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round">
-      <path d="M330 315 Q230 200 110 120"/>
-      <path d="M330 315 Q300 170 330 60"/>
-      <path d="M330 315 Q450 190 540 110"/>
-      <path d="M330 315 Q180 330 85 330"/>
-      <path d="M330 315 Q470 360 565 330"/>
-      <path d="M330 315 Q220 450 120 540"/>
-      <path d="M330 315 Q330 470 330 575"/>
-      <path d="M330 315 Q450 450 545 535"/>
-    </g>
-  </svg>
-
-  <!-- 떠 있는 소품 -->
-  <div class="item" style="left:110px;top:120px">😷</div>
-  <div class="item" style="left:330px;top:62px;font-size:58px">💉</div>
-  <div class="item" style="left:540px;top:110px">🧼</div>
-  <div class="item" style="left:85px;top:330px;font-size:58px">🪟</div>
-  <div class="item" style="left:565px;top:330px;font-size:58px">🌡️</div>
-  <div class="item" style="left:120px;top:540px">🧴</div>
-  <div class="item" style="left:330px;top:572px;font-size:56px">⭐</div>
-  <div class="item" style="left:545px;top:535px;font-size:54px">🦠</div>
-
-  <!-- 반짝이 -->
-  <div class="spark" style="left:215px;top:210px;font-size:30px">✦</div>
-  <div class="spark" style="left:455px;top:220px;font-size:22px">✦</div>
-  <div class="spark" style="left:470px;top:455px;font-size:30px">✦</div>
-  <div class="spark" style="left:200px;top:440px;font-size:20px">✦</div>
-  <div class="spark" style="left:610px;top:200px;font-size:18px">✦</div>
-  <div class="spark" style="left:40px;top:220px;font-size:18px">✦</div>
-
-  <img class="logo" src="../public/favicon.svg" alt="">
-
-  <div class="text">
-    <div class="badge">중학교 보건 · 감염병 예방</div>
-    <h1>인플루엔자<br><span>지킴이</span></h1>
-    <p>독감을 막는 방법, 5단계로 함께 배워요!</p>
-    <div class="steps">
-      <div class="step">🃏 개념</div>
-      <div class="step">🦠 실험</div>
-      <div class="step">🧼 수칙</div>
-      <div class="step">🤔 퀴즈</div>
-      <div class="step">🏅 배지</div>
-    </div>
-  </div>
-</body>
-</html>
+<html><head><meta charset="UTF-8"><style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#e8f1f8}
+  .bg{position:absolute;inset:-40px;background:url(../public/hero.webp) center/cover;filter:blur(24px) brightness(1.05)}
+  .main{position:absolute;left:50%;top:0;height:630px;transform:translateX(-50%);box-shadow:0 0 40px rgba(40,60,110,.35)}
+</style></head><body>
+  <div class="bg"></div>
+  <img class="main" src="../public/hero.webp" alt="">
+</body></html>
