@@ -1,8 +1,6 @@
 // 개념 카드 나레이션 재생.
 // 음성 파일은 public/narration/<카드 id>.wav. 파일이 있는 카드에만 "들어 보기" 버튼을 보여 준다.
-// 나레이션이 나오는 동안 배경 음악은 작게 줄였다가, 끝나면 되돌린다.
 import { useEffect, useState } from 'react'
-import { setMusicDucked } from './bgm'
 
 export const narrationSrc = (id: string) => `/narration/${id}.wav`
 
@@ -27,7 +25,6 @@ function stopCurrent() {
     current.onended = null
     current = null
   }
-  setMusicDucked(false)
 }
 
 /** 카드 하나의 나레이션: 파일이 있는지, 재생 중인지, 재생/멈춤 */
@@ -60,7 +57,6 @@ export function useNarration(id: string) {
       if (current === a) stopCurrent()
       setPlaying(false)
     }
-    setMusicDucked(true)
     setPlaying(true)
     a.play().catch(() => {
       stopCurrent()

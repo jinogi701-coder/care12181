@@ -108,35 +108,6 @@ body {
   }
 }
 
-/* 배경 음악 음량 막대: 손가락으로 잡기 쉽게 큰 손잡이 */
-.volume-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 0.75rem;
-  border-radius: 9999px;
-  border: 2px solid var(--color-ink);
-  background: linear-gradient(to right, var(--color-butter) var(--fill), #fffdf8 var(--fill));
-  touch-action: none;
-}
-.volume-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  border: 3px solid var(--color-ink);
-  background: var(--color-tangerine);
-  cursor: pointer;
-}
-.volume-slider::-moz-range-thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 9999px;
-  border: 3px solid var(--color-ink);
-  background: var(--color-tangerine);
-  cursor: pointer;
-}
-
 /* 히어로 그림 속 "게임 시작하기" 버튼 위에 겹친 투명 버튼: 누르면 살짝 눌리는 느낌만 준다 */
 .hero-hotspot {
   background: transparent;

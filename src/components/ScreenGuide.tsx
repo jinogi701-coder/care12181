@@ -4,9 +4,7 @@
 // - 음성 파일이 없거나 브라우저가 소리를 막으면(처음 누르기 전) 소리 없이 시계에 맞춰 타이핑한다.
 // - 화면의 다른 버튼을 누르면 안내를 바로 멈추고 작은 "🔊 안내 다시 듣기" 버튼으로 접힌다.
 // - 안내가 끝나도 몇 초 뒤 접혀서 화면을 가리지 않는다.
-// - 배경 음악이 켜져 있으면 안내가 나오는 동안 작게 줄인다.
 import { useEffect, useRef, useState } from 'react'
-import { setMusicDucked } from '../audio/bgm'
 import { GUIDES, type GuideId } from '../data/guides'
 import { GuardianAvatar } from './Guardian'
 
@@ -47,7 +45,6 @@ export function ScreenGuide({ id }: { id: GuideId }) {
 
     const finish = () => {
       setShown(chars.length)
-      setMusicDucked(false)
       timer = window.setTimeout(() => alive && setOpen(false), COLLAPSE_AFTER)
     }
 
@@ -77,13 +74,11 @@ export function ScreenGuide({ id }: { id: GuideId }) {
       if (!alive) return
       if (!ok) return typeByClock()
       audio = new Audio(guideSrc(id))
-      setMusicDucked(true)
       audio
         .play()
         .then(() => alive && audio && typeByAudio(audio))
         .catch(() => {
           // 처음 누르기 전이라 소리가 막혔다 → 글자만
-          setMusicDucked(false)
           if (alive) typeByClock()
         })
     })
@@ -93,7 +88,6 @@ export function ScreenGuide({ id }: { id: GuideId }) {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       if (audio) audio.pause()
-      setMusicDucked(false)
     }
     stopRef.current = () => {
       stop()
