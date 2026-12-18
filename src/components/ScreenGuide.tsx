@@ -4,8 +4,10 @@
 //   글자 진행 = 지금까지 말한 양 ÷ 전체 말한 양 (문장 사이 쉬는 동안은 타이핑도 쉰다. 음성이 늦게 시작해도 어긋나지 않는다).
 // - 음성 파일이 없거나 브라우저가 소리를 막으면(처음 누르기 전) 소리 없이 시계에 맞춰 타이핑한다.
 // - 화면의 다른 버튼을 누르면 안내를 바로 멈추고 작은 "🔊 안내 다시 듣기" 버튼으로 접힌다.
+// - 안내 음성이 나오는 동안 배경 음악은 작게 줄였다가 되돌린다.
 // - 떠 있는 안내는 다 읽고 몇 초 뒤 접혀서 화면을 가리지 않는다. 카드 설명(inline)은 다 읽어도 글을 남겨 둔다.
 import { useEffect, useRef, useState } from 'react'
+import { setMusicDucked } from '../audio/bgm'
 import { GuardianAvatar } from './Guardian'
 
 const CHARS_PER_SEC = 7 // 음성이 없을 때 타이핑 빠르기
@@ -87,6 +89,7 @@ export function ScreenGuide({ text, src, inline = false }: Props) {
 
     const finish = () => {
       setShown(chars.length)
+      setMusicDucked(false)
       if (!inline) timer = window.setTimeout(() => alive && setOpen(false), COLLAPSE_AFTER)
     }
 
@@ -119,11 +122,13 @@ export function ScreenGuide({ text, src, inline = false }: Props) {
       const said = await speechMap(src)
       if (!alive) return
       audio = new Audio(src)
+      setMusicDucked(true) // 안내 음성이 나오는 동안 배경 음악을 작게
       audio
         .play()
         .then(() => alive && audio && typeByAudio(audio, said))
         .catch(() => {
           // 처음 누르기 전이라 소리가 막혔다 → 글자만
+          setMusicDucked(false)
           if (alive) typeByClock()
         })
     })
@@ -133,6 +138,7 @@ export function ScreenGuide({ text, src, inline = false }: Props) {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       if (audio) audio.pause()
+      setMusicDucked(false)
     }
     stopRef.current = () => {
       stop()

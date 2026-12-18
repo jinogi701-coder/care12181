@@ -1,6 +1,7 @@
 // 화면 이동: 시작 화면 → 단계 지도 → 각 단계 활동
 import { useEffect, useState, type ReactNode } from 'react'
 import { ScreenGuide } from './components/ScreenGuide'
+import { SoundControl } from './components/SoundControl'
 import { GUIDES, type GuideId } from './data/guides'
 import { STAGES, type StageId } from './data/stages'
 import { useProgress } from './progress'
@@ -13,7 +14,13 @@ import { StartScreen } from './screens/StartScreen'
 type Screen = { name: 'start' } | { name: 'map' } | { name: 'stage'; id: StageId }
 
 export default function App() {
-  return <Screens />
+  // 모든 화면 왼쪽 아래에 배경 음악 조절기(켜기·끄기, 음량)를 띄운다
+  return (
+    <>
+      <Screens />
+      <SoundControl />
+    </>
+  )
 }
 
 function Screens(): ReactNode {
