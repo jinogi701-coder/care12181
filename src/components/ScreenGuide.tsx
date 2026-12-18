@@ -32,6 +32,8 @@ interface Props {
   src: string
   /** true면 화면에 떠 있지 않고 놓인 자리에 붙는다 (개념 카드 설명) */
   inline?: boolean
+  /** 끝까지 다 읽었을 때 (버튼으로 멈추면 부르지 않는다) */
+  onDone?: () => void
 }
 
 /**
@@ -70,7 +72,9 @@ function speechMap(src: string) {
   return p
 }
 
-export function ScreenGuide({ text, src, inline = false }: Props) {
+export function ScreenGuide({ text, src, inline = false, onDone }: Props) {
+  const onDoneRef = useRef(onDone)
+  onDoneRef.current = onDone
   const chars = Array.from(text)
   const [shown, setShown] = useState(0) // 보이는 글자 수
   const [open, setOpen] = useState(true) // 말풍선이 펼쳐져 있는지
@@ -90,7 +94,8 @@ export function ScreenGuide({ text, src, inline = false }: Props) {
     const finish = () => {
       setShown(chars.length)
       setMusicDucked(false)
-      if (!inline) timer = window.setTimeout(() => alive && setOpen(false), COLLAPSE_AFTER)
+      if (onDoneRef.current) timer = window.setTimeout(() => alive && onDoneRef.current?.(), 600)
+      else if (!inline) timer = window.setTimeout(() => alive && setOpen(false), COLLAPSE_AFTER)
     }
 
     const typeByClock = () => {

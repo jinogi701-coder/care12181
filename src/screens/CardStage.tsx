@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { GuardianSays } from '../components/Guardian'
 import { CARDS, type ConceptCard } from '../data/cards'
 import { ScreenGuide } from '../components/ScreenGuide'
+import { GUIDES } from '../data/guides'
 import { NARRATION } from '../data/narration'
 
 interface Props {
@@ -20,6 +21,8 @@ export function CardStage({ number, alreadyDone, onComplete, onBack }: Props) {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState<'next' | 'prev'>('next')
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]))
+  // 처음 들어오면 1단계 안내("1단계, 개념 카드예요…")를 먼저 하고, 끝나면 1번 카드 설명으로 이어진다
+  const [introDone, setIntroDone] = useState(false)
   const swipeStart = useRef<number | null>(null)
 
   const allSeen = seen.size === CARDS.length
@@ -30,6 +33,7 @@ export function CardStage({ number, alreadyDone, onComplete, onBack }: Props) {
     if (to < 0 || to >= CARDS.length || to === index) return
     setDirection(to > index ? 'next' : 'prev')
     setIndex(to)
+    setIntroDone(true) // 다른 카드로 넘어가면 첫 안내는 끝난 것으로 본다
     setSeen((s) => new Set(s).add(to))
   }
 
@@ -95,7 +99,11 @@ export function CardStage({ number, alreadyDone, onComplete, onBack }: Props) {
         </div>
 
         {/* 지킴이가 카드마다 설명한다 (음성: public/narration/<카드 id>.wav). 다음·이전 등 버튼을 누르면 멈춘다 */}
-        <ScreenGuide key={card.id} inline text={NARRATION[card.id] ?? card.lines.join(' ')} src={`/narration/${card.id}.wav`} />
+        {!introDone && index === 0 ? (
+          <ScreenGuide key="intro" inline text={GUIDES.cards} src="/guide/cards.wav" onDone={() => setIntroDone(true)} />
+        ) : (
+          <ScreenGuide key={card.id} inline text={NARRATION[card.id] ?? card.lines.join(' ')} src={`/narration/${card.id}.wav`} />
+        )}
 
         <div className="flex items-center justify-between gap-3">
           <button type="button" className="sketch-btn sketch-paper px-6 text-xl" disabled={isFirst} onClick={() => go(index - 1)}>
