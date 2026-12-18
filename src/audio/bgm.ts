@@ -30,6 +30,14 @@ function load(): SoundState {
 let state: SoundState = load()
 const listeners = new Set<() => void>()
 let audio: HTMLAudioElement | null = null
+/** 나레이션이 나오는 동안 배경 음악을 작게 줄인다 */
+let ducked = false
+const DUCK_RATIO = 0.2
+
+export function setMusicDucked(on: boolean) {
+  ducked = on
+  if (audio) audio.volume = state.volume * (ducked ? DUCK_RATIO : 1)
+}
 
 function getAudio() {
   if (!audio) {
@@ -53,7 +61,7 @@ function set(next: Partial<SoundState>) {
 
 function apply() {
   const a = getAudio()
-  a.volume = state.volume
+  a.volume = state.volume * (ducked ? DUCK_RATIO : 1)
   const shouldPlay = state.on && state.volume > 0 && state.unlocked
   if (shouldPlay && a.paused) a.play().catch(() => {})
   if (!shouldPlay && !a.paused) a.pause()
@@ -69,7 +77,7 @@ export async function startMusic(fromBeginning = false): Promise<boolean> {
   state = { ...state, unlocked: true }
   listeners.forEach((l) => l())
   if (!state.on || state.volume === 0) return false
-  a.volume = state.volume
+  a.volume = state.volume * (ducked ? DUCK_RATIO : 1)
   try {
     await a.play()
     return true
