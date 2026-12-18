@@ -35,7 +35,7 @@ Object.entries(GUIDES).forEach(([id, text], i) => {
   md += `## A${i + 1}. ${GUIDE_NAMES[id] ?? id}\n- 파일 이름: ${tick}${id}.wav${tick} → public/guide/\n\n${text}\n\n`
 })
 
-md += `# B. 개념 카드 나레이션 (카드의 "🔊 들어 보기", ${CARDS.length}개)\n\n`
+md += `# B. 개념 카드 설명 (카드 아래 지킴이 말풍선, ${CARDS.length}개)\n\n`
 CARDS.forEach((card, i) => {
   md += `## B${i + 1}. ${card.emoji} ${card.title}\n- 파일 이름: ${tick}${card.id}.wav${tick} → public/narration/\n\n${NARRATION[card.id] ?? '(대본 없음)'}\n\n`
 })

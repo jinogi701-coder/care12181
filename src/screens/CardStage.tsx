@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { GuardianSays } from '../components/Guardian'
 import { CARDS, type ConceptCard } from '../data/cards'
-import { useNarration } from '../audio/narration'
+import { ScreenGuide } from '../components/ScreenGuide'
+import { NARRATION } from '../data/narration'
 
 interface Props {
   number: number
@@ -93,6 +94,9 @@ export function CardStage({ number, alreadyDone, onComplete, onBack }: Props) {
           <CardView key={card.id} card={card} direction={direction} />
         </div>
 
+        {/* 지킴이가 카드마다 설명한다 (음성: public/narration/<카드 id>.wav). 다음·이전 등 버튼을 누르면 멈춘다 */}
+        <ScreenGuide key={card.id} inline text={NARRATION[card.id] ?? card.lines.join(' ')} src={`/narration/${card.id}.wav`} />
+
         <div className="flex items-center justify-between gap-3">
           <button type="button" className="sketch-btn sketch-paper px-6 text-xl" disabled={isFirst} onClick={() => go(index - 1)}>
             ◀ 이전
@@ -125,7 +129,6 @@ export function CardStage({ number, alreadyDone, onComplete, onBack }: Props) {
 }
 
 function CardView({ card, direction }: { card: ConceptCard; direction: 'next' | 'prev' }) {
-  const narration = useNarration(card.id)
   return (
     <article
       className={[
@@ -140,18 +143,7 @@ function CardView({ card, direction }: { card: ConceptCard; direction: 'next' | 
         >
           {card.emoji}
         </span>
-        <h2 className="flex-1 text-2xl font-extrabold sm:text-3xl">{card.title}</h2>
-        {/* 나레이션 음성 파일(public/narration/<id>.wav)이 있는 카드에만 나온다 */}
-        {narration.available && (
-          <button
-            type="button"
-            onClick={narration.toggle}
-            className={'sketch-btn shrink-0 px-4 py-2 text-lg ' + (narration.playing ? 'sketch-peach' : 'sketch-sky')}
-            aria-label={narration.playing ? '설명 듣기 멈추기' : '선생님 설명 들어 보기'}
-          >
-            {narration.playing ? '⏹ 멈추기' : '🔊 들어 보기'}
-          </button>
-        )}
+        <h2 className="text-2xl font-extrabold sm:text-3xl">{card.title}</h2>
       </div>
 
       <ul className="flex flex-col gap-2">

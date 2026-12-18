@@ -1,7 +1,7 @@
 // 화면 이동: 시작 화면 → 단계 지도 → 각 단계 활동
 import { useEffect, useState, type ReactNode } from 'react'
 import { ScreenGuide } from './components/ScreenGuide'
-import type { GuideId } from './data/guides'
+import { GUIDES, type GuideId } from './data/guides'
 import { STAGES, type StageId } from './data/stages'
 import { useProgress } from './progress'
 import { CardStage } from './screens/CardStage'
@@ -33,7 +33,8 @@ function Screens(): ReactNode {
   return (
     <>
       {renderScreen()}
-      <ScreenGuide key={guideId} id={guideId} />
+      {/* 개념 카드 화면은 카드마다 카드 아래에서 따로 설명한다 */}
+      {guideId !== 'cards' && <ScreenGuide key={guideId} text={GUIDES[guideId]} src={`/guide/${guideId}.wav`} />}
     </>
   )
 
