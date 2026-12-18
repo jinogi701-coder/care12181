@@ -1,7 +1,7 @@
 // 지킴이 안내 말풍선.
 // - 화면 안내: 오른쪽 아래에 떠 있다 (App.tsx). 개념 카드: 카드 아래에 붙어서 카드마다 설명한다 (CardStage.tsx, inline).
 // - 안내 음성(src)이 있으면 음성이 나오고, 말에 맞춰 글자가 한 글자씩 타이핑된다.
-//   글자 진행 = 음성 재생 위치 ÷ 음성 길이 (음성이 늦게 시작하거나 멈칫해도 어긋나지 않는다).
+//   글자 진행 = 지금까지 말한 양 ÷ 전체 말한 양 (문장 사이 쉬는 동안은 타이핑도 쉰다. 음성이 늦게 시작해도 어긋나지 않는다).
 // - 음성 파일이 없거나 브라우저가 소리를 막으면(처음 누르기 전) 소리 없이 시계에 맞춰 타이핑한다.
 // - 화면의 다른 버튼을 누르면 안내를 바로 멈추고 작은 "🔊 안내 다시 듣기" 버튼으로 접힌다.
 // - 떠 있는 안내는 다 읽고 몇 초 뒤 접혀서 화면을 가리지 않는다. 카드 설명(inline)은 다 읽어도 글을 남겨 둔다.
@@ -30,6 +30,42 @@ interface Props {
   src: string
   /** true면 화면에 떠 있지 않고 놓인 자리에 붙는다 (개념 카드 설명) */
   inline?: boolean
+}
+
+/**
+ * 음성에서 말하는 구간을 찾아, "t초까지 말한 양 ÷ 전체 말한 양"을 돌려주는 함수를 만든다.
+ * 그래서 문장 사이 쉬는 동안에는 타이핑도 잠깐 멈춰, 글자가 말과 더 잘 맞는다.
+ * 분석이 안 되면 null → 재생 위치 ÷ 전체 길이로 대신한다.
+ */
+const speechMaps = new Map<string, Promise<((t: number) => number) | null>>()
+function speechMap(src: string) {
+  let p = speechMaps.get(src)
+  if (!p) {
+    p = fetch(src)
+      .then((r) => r.arrayBuffer())
+      .then((buf) => new OfflineAudioContext(1, 1, 24000).decodeAudioData(buf))
+      .then((audio) => {
+        const data = audio.getChannelData(0)
+        const frame = Math.round(audio.sampleRate * 0.02) // 20ms씩
+        const voiced: boolean[] = []
+        for (let i = 0; i + frame <= data.length; i += frame) {
+          let sum = 0
+          for (let j = 0; j < frame; j++) sum += data[i + j] * data[i + j]
+          voiced.push(Math.sqrt(sum / frame) > 0.009)
+        }
+        // 누적: before[k] = k번째 조각 전까지 말한 조각 수
+        const before = [0]
+        voiced.forEach((v, k) => before.push(before[k] + (v ? 1 : 0)))
+        const total = before[voiced.length] || 1
+        return (t: number) => {
+          const k = Math.min(voiced.length, Math.max(0, Math.floor(t / 0.02)))
+          return before[k] / total
+        }
+      })
+      .catch(() => null)
+    speechMaps.set(src, p)
+  }
+  return p
 }
 
 export function ScreenGuide({ text, src, inline = false }: Props) {
@@ -66,23 +102,26 @@ export function ScreenGuide({ text, src, inline = false }: Props) {
       frame = requestAnimationFrame(tick)
     }
 
-    const typeByAudio = (a: HTMLAudioElement) => {
+    const typeByAudio = (a: HTMLAudioElement, said: ((t: number) => number) | null) => {
       const tick = () => {
         if (!alive) return
         if (a.ended) return finish()
-        if (a.duration > 0) setShown(Math.ceil((a.currentTime / a.duration) * chars.length))
+        const fraction = said ? said(a.currentTime) : a.duration > 0 ? a.currentTime / a.duration : 0
+        setShown(Math.ceil(fraction * chars.length))
         frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
     }
 
-    hasGuideAudio(src).then((ok) => {
+    hasGuideAudio(src).then(async (ok) => {
       if (!alive) return
       if (!ok) return typeByClock()
+      const said = await speechMap(src)
+      if (!alive) return
       audio = new Audio(src)
       audio
         .play()
-        .then(() => alive && audio && typeByAudio(audio))
+        .then(() => alive && audio && typeByAudio(audio, said))
         .catch(() => {
           // 처음 누르기 전이라 소리가 막혔다 → 글자만
           if (alive) typeByClock()
