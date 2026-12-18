@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 인플루엔자 지킴이 로고: 노란 바탕 + 크림색 방패 + 마스크 쓴 지킴이 얼굴 -->
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="#FFD966" stroke="#5B3A1E" stroke-width="4"/>
+  <!-- 방패 -->
+  <path d="M32 8.5 L51.5 15.5 V30.5 C51.5 43 43.5 51 32 56.5 C20.5 51 12.5 43 12.5 30.5 V15.5 Z"
+        fill="#FFF8EC" stroke="#5B3A1E" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- 볼터치 -->
+  <ellipse cx="20.5" cy="33" rx="3.2" ry="2.2" fill="#FFB38A"/>
+  <ellipse cx="43.5" cy="33" rx="3.2" ry="2.2" fill="#FFB38A"/>
+  <!-- 웃는 눈 -->
+  <path d="M22.5 27.5 Q25.5 23.5 28.5 27.5" fill="none" stroke="#5B3A1E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M35.5 27.5 Q38.5 23.5 41.5 27.5" fill="none" stroke="#5B3A1E" stroke-width="3" stroke-linecap="round"/>
+  <!-- 마스크 끈 -->
+  <path d="M21 36 L14 32 M43 36 L50 32" stroke="#5B3A1E" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 마스크 -->
+  <rect x="20" y="31.5" width="24" height="14" rx="5.5" fill="#FFFFFF" stroke="#5B3A1E" stroke-width="2.8"/>
+  <path d="M24 36.5 H40 M24 40.5 H40" stroke="#9FD3F0" stroke-width="2" stroke-linecap="round"/>
+</svg>

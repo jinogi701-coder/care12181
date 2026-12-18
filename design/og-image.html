@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- 오픈그래프 그림(1200×630) 원본. 이 파일을 그림으로 찍어서 public/og-image.png를 만든다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #fff8ec;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #5b3a1e;
+    position: relative;
+  }
+  .frame {
+    position: absolute; inset: 28px;
+    border: 6px solid #5b3a1e; border-radius: 48px;
+    background: #fffdf8;
+    box-shadow: 0 12px 0 #5b3a1e;
+  }
+  .dot { position: absolute; border-radius: 50%; }
+  .content {
+    position: absolute; inset: 28px;
+    display: flex; align-items: center; gap: 44px; padding: 0 60px;
+  }
+  .logo { width: 250px; height: 250px; flex-shrink: 0; }
+  .badge {
+    display: inline-block; border: 4px solid #5b3a1e; border-radius: 999px;
+    padding: 6px 22px; font-size: 26px; font-weight: 700; background: #fff;
+  }
+  h1 { margin: 18px 0 10px; font-size: 78px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; }
+  h1 span { color: #f28c38; }
+  p { margin: 0 0 26px; font-size: 34px; font-weight: 700; opacity: .85; }
+  .steps { display: flex; gap: 12px; }
+  .step {
+    border: 3px solid #5b3a1e; border-radius: 20px; background: #ffd966;
+    padding: 8px 16px; font-size: 26px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 4px 0 #5b3a1e;
+  }
+  .step.light { background: #fff; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <!-- 작은 장식 점 -->
+  <div class="dot" style="left:70px;top:70px;width:22px;height:22px;background:#ffb38a"></div>
+  <div class="dot" style="left:110px;top:540px;width:16px;height:16px;background:#9fd3f0"></div>
+  <div class="dot" style="right:80px;top:76px;width:18px;height:18px;background:#9fd3f0"></div>
+  <div class="dot" style="right:120px;bottom:80px;width:24px;height:24px;background:#ffd966;border:3px solid #5b3a1e"></div>
+  <div class="dot" style="left:380px;top:66px;width:12px;height:12px;background:#ffd966"></div>
+
+  <div class="content">
+    <img class="logo" src="../public/favicon.svg" alt="">
+    <div>
+      <div class="badge">중학교 보건 · 감염병 예방</div>
+      <h1>인플루엔자 <span>지킴이</span></h1>
+      <p>독감을 막는 방법, 5단계로 함께 배워요!</p>
+      <div class="steps">
+        <div class="step">🃏 개념</div>
+        <div class="step light">🦠 실험</div>
+        <div class="step">🧼 수칙</div>
+        <div class="step light">🤔 퀴즈</div>
+        <div class="step">🏅 배지</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
