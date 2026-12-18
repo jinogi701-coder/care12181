@@ -24,7 +24,7 @@ export default function App() {
 
 function Screens(): ReactNode {
   const { progress, isCompleted, isUnlocked, complete, reset, current } = useProgress()
-  const [screen, setScreen] = useState<Screen>({ name: 'intro' })
+  const [screen, setScreen] = useState<Screen>({ name: 'start' }) // 첫 화면 = 히어로 그림 (교사 결정). 처음 누를 때 배경 음악이 시작된다
 
   // 화면이 바뀌면 맨 위부터 보이게 한다.
   // 중괄호로 감싸야 한다: scrollTo의 결과를 그대로 돌려주면 일부 브라우저에서 화면이 멈춘다.
